@@ -18,7 +18,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-app = Flask(__name__, static_folder='.', static_url_path='')
+app = Flask(__name__, static_folder=None)
 app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024
 
 IDENTIFIER_PATTERN = re.compile(
@@ -163,7 +163,7 @@ def extract_identifiers(file_storage) -> list:
 
 @app.get('/')
 def home():
-    return send_from_directory('.', 'index.html')
+    return send_from_directory(app.root_path, 'index.html')
 
 
 @app.post('/api/validate')
@@ -311,4 +311,4 @@ def request_too_large(_error):
 
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5000, debug=True)
+    app.run(host='127.0.0.1', port=5000, debug=False)

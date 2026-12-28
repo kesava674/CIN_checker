@@ -46,5 +46,12 @@ The input page also accepts PDF, DOCX, and UTF-8 CSV files. Uploaded files are p
 ## Important validation scope
 This application validates identifier structure and decodes fields present in the identifier. It does **not** verify that a CIN/LLPIN exists in MCA records, is currently active, or has current listing status. NIC and ROC numbers are not checked against an official live database. LLPIN does not encode state, incorporation year or company type. Those facts require an authoritative registry lookup/API.
 
-## Deployment
-This is a Flask application, so GitHub Pages alone cannot run the backend (GitHub Pages hosts static files only). Deploy the folder to a Python-capable host such as Render, Railway, or PythonAnywhere. Configure the start command as `gunicorn app:app` (add `gunicorn` to requirements for production). For a local demo, `py app.py` is sufficient.
+## Public deployment on Render
+This Flask application needs a Python web service; GitHub Pages alone cannot run its backend. The repository includes a Render Blueprint in `render.yaml`.
+
+1. Sign in to [Render](https://dashboard.render.com/).
+2. Select **New → Blueprint** and connect `kesava674/CIN_checker`.
+3. Review the `filesure-cin-checker` service and apply the Blueprint.
+4. When the deployment finishes, open the public `onrender.com` URL shown in the service dashboard.
+
+The Blueprint uses Render's free web-service plan. Free services spin down after 15 minutes without traffic, so the first request after a pause can take about a minute. For local development, run `py app.py` and open http://127.0.0.1:5000.
